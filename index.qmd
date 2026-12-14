@@ -34,4 +34,4 @@ execute:
 
 I have accumulated random stats from our time together . and made basic plots #love
 
-![](../assets/marko.jpg){fig-alt="Marko" fig-align="center"}
+![](assets/marko.jpg){fig-alt="Marko" fig-align="center"}
