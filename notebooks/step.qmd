@@ -24,7 +24,7 @@ execute:
 
 ```{r setup}
 
-source("scripts/setup.R")
+source("../scripts/setup.R")
 
 steps <- fread("../data/steps.csv") %>%
   mutate(days = as.Date(days, format = "%m/%d/%y"),

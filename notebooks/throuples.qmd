@@ -36,7 +36,7 @@ execute:
 
 ```{r setup}
 
-source("scripts/setup.R")
+source("../scripts/setup.R")
 ```
 
 ```{r gallery, results='asis'}

@@ -23,7 +23,7 @@ execute:
 ------------------------------------------------------------------------
 
 ```{r setup}
-source("scripts/setup.R")
+source("../scripts/setup.R")
 
 visited_places <- fread("../data/guinnessLocations.csv")
 

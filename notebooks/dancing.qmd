@@ -24,7 +24,7 @@ execute:
 
 ```{r setup}
 
-source("scripts/setup.R")      
+source("../scripts/setup.R")      
 
 dance  <- fread("../data/club.csv")
 
