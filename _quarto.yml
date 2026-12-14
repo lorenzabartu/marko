@@ -8,7 +8,7 @@ website:
     background: primary
     search: true
     left:
-      - notebooks/index.qmd
+      - index.qmd
       - notebooks/dancing.qmd
       - notebooks/step.qmd
       - notebooks/throuples.qmd
