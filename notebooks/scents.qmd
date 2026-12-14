@@ -1,0 +1,95 @@
+---
+title: "scents"
+editor: visual
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{=html}
+<style>
+  body { font-family: Helvetica, Arial, sans-serif; }
+  h1.title { color:#40e0d0; -webkit-text-stroke: 3px black; paint-order: stroke fill;
+             text-align:center; margin: 20px 0; }
+  .pink  { color:#d46a9f; }
+  .blue  { color:#5b8def; text-align:center; }
+  .green { color:#7ec400; }
+  .right { text-align:right; }
+  .section { margin-top: 30px; }
+</style>
+```
+
+------------------------------------------------------------------------
+
+```{r setup}
+source("scripts/setup.R")
+
+scents <- fread("../data/scents.csv")
+
+scents_long <- scents %>%
+  select(Notes, Who) %>%
+  separate_longer_delim(Notes, delim = ",") %>%
+  mutate(Notes = toupper(str_trim(Notes))) %>%
+  filter(Notes != "")
+
+marko_notes   <- sort(unique(filter(scents_long, Who == "Marko")$Notes))
+lorenza_notes <- sort(unique(filter(scents_long, Who == "Lorenza")$Notes))
+
+layout_cols <- function(words, ncol, cx, cy, col_gap = 0.55, row_gap = 0.115) {
+  words <- sort(words)
+  if (length(words) == 0) return(data.frame(label = character(), x = numeric(), y = numeric()))
+  nr  <- ceiling(length(words) / ncol)
+  idx <- seq_along(words) - 1
+  data.frame(
+    label = words,
+    x = cx + ((idx %/% nr) - (ncol - 1) / 2) * col_gap,
+    y = cy - ((idx %% nr) - (nr - 1) / 2) * row_gap
+  )
+}
+
+```
+
+```{r scents}
+circle_r   <- 3   # circle radius (bigger = more room)
+circle_off <- 1.8   # how far each circle center sits from the middle
+side_ncol  <- 2    
+side_gap   <- 1.4  
+both_ncol  <- 2     # word columns in the overlap
+both_gap   <- 1
+row_gap    <- 0.2   # vertical space between rows
+# ----------------------------------------------------------------
+
+m_only <- setdiff(marko_notes, lorenza_notes)
+l_only <- setdiff(lorenza_notes, marko_notes)
+both   <- intersect(marko_notes, lorenza_notes)
+
+side_cx <- circle_off + (circle_r - circle_off) / 2 + 0.3  
+side_nudge <- 0
+
+circles <- data.frame(x0 = c(-circle_off, circle_off), y0 = 0,
+                      r = circle_r, fill = c("#d46a9f", "#40e0d0"))
+
+ggplot() +
+  geom_circle(data = circles, aes(x0 = x0, y0 = y0, r = r, fill = fill),
+              alpha = 0.5, linewidth = 1) +
+  scale_fill_identity() +
+  geom_text(data = layout_cols(m_only, side_ncol, -(side_cx + side_nudge), 0, side_gap, row_gap),
+            aes(x, y, label = label), size = 2.8) +
+  geom_text(data = layout_cols(both, both_ncol, 0, 0, both_gap, row_gap),
+            aes(x, y, label = label), size = 2.8) +
+  geom_text(data = layout_cols(l_only, side_ncol, (side_cx + side_nudge), 0, side_gap, row_gap),
+            aes(x, y, label = label), size = 2.8) +
+  annotate("text", x = -circle_off, y = circle_r + 0.3, label = "Marko",   size = 7) +
+  annotate("text", x =  circle_off, y = circle_r + 0.3, label = "Lorenza", size = 7) +
+  coord_fixed() +
+  theme_void()
+```
+
+```{r perfumes, results='asis'}
+perfumes <- paste(sort(unique(scents$Perfume)), collapse = ", ")
+cat('::: {.pink .right}\n',
+    'I sourced notes mostly from fragrances we wear and a couple we like, such as: ',
+    perfumes, '.\n:::\n', sep = "")
+
+```

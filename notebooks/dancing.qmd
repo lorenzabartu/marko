@@ -1,0 +1,89 @@
+---
+title: "dancing"
+editor: visual
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{=html}
+<style>
+  body { font-family: Helvetica, Arial, sans-serif; }
+  h1.title { color:#40e0d0; -webkit-text-stroke: 3px black; paint-order: stroke fill;
+             text-align:center; margin: 20px 0; }
+  .pink  { color:#d46a9f; }
+  .blue  { color:#5b8def; text-align:center; }
+  .green { color:#7ec400; }
+  .right { text-align:right; }
+  .section { margin-top: 30px; }
+</style>
+```
+
+------------------------------------------------------------------------
+
+```{r setup}
+
+source("scripts/setup.R")      
+
+dance  <- fread("../data/club.csv")
+
+club_freq <- as.data.frame(table(dance$Club)) %>%
+  rename(word = Var1, freq = Freq)
+
+dance_long <- dance %>%
+  select(Club, DJ) %>%
+  separate_longer_delim(DJ, delim = ",") %>%
+  mutate(DJ = toupper(str_trim(DJ))) %>%
+  filter(DJ != "", Club != "")
+
+dj_freq <- as.data.frame(table(dance_long$DJ)) %>%
+  rename(word = Var1, freq = Freq)
+dj_freq$freq <- sqrt(dj_freq$freq)
+```
+
+## Clubs
+
+::: pink
+i'm sure i am undercounting, but in case you were wondering...<br> we've been to basement a lot.
+:::
+
+```{r club}
+ wordcloud2(club_freq, 
+           size = 0.5,
+           gridSize = 6,
+           rotateRatio = 0.3,
+           fontFamily = "Helvetica",
+           color = "random-light", backgroundColor = "lightgrey", 
+            widgetsize = c(1200, 900))
+```
+
+Search or filter by club:
+
+```{r search}
+
+datatable(dance, filter = "top", rownames = FALSE, options = list(pageLength = 10, scrollX = TRUE))
+```
+
+## DJs
+
+```{r dj-wc}
+wordcloud2(dj_freq, size = 0.3, gridSize = 6, rotateRatio = 0.3,
+           color = "random-light", fontFamily = "Helvetica",
+           backgroundColor = "grey")
+```
+
+::: blue
+<br>
+:::
+
+::: green
+i was trying to remember who we've actually heard from all our sets ...<br> and i had to include myself because we were there together .<br> you have become a super fan of MUGQUEENS and Juliana Huxtable while knowing me.
+:::
+
+```{r dj-table}
+dance_long %>%
+  count(DJ, Club, name = "times") %>%
+  arrange(DJ, desc(times)) %>%
+  datatable(filter = "top", rownames = FALSE, options = list(pageLength = 10))
+```

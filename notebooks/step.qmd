@@ -1,0 +1,51 @@
+---
+title: "steps"
+editor: visual
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{=html}
+<style>
+  body { font-family: Helvetica, Arial, sans-serif; }
+  h1.title { color:#40e0d0; -webkit-text-stroke: 3px black; paint-order: stroke fill;
+             text-align:center; margin: 20px 0; }
+  .pink  { color:#d46a9f; }
+  .blue  { color:#5b8def; text-align:center; }
+  .green { color:#7ec400; }
+  .right { text-align:right; }
+  .section { margin-top: 30px; }
+</style>
+```
+
+------------------------------------------------------------------------
+
+```{r setup}
+
+source("scripts/setup.R")
+
+steps <- fread("../data/steps.csv") %>%
+  mutate(days = as.Date(days, format = "%m/%d/%y"),
+         month = month(days))
+```
+
+```{r steps}
+d <- steps %>%
+  filter(!is.na(month)) %>%
+  group_by(month) %>%
+  summarize(val = max(as.numeric(stepcounts))) %>%
+  mutate(fact_month = factor(month, levels = 1:12, labels = month.abb))
+
+plot_ly(d, x = ~fact_month, y = ~val, type = "bar",
+        marker = list(color = pastel12[d$month]),
+        hovertemplate = "%{x}: %{y:,}<extra></extra>") %>%
+  layout(xaxis = list(title = "Month"),
+         yaxis = list(title = "Max Step Counts Together <3"))
+
+```
+
+::: blue
+we walk a lot... and are awake for a long time . on occasion .<br> here are our max step counts from each month we've been together .
+:::

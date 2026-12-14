@@ -1,0 +1,65 @@
+---
+title: "throuple members"
+editor: visual
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{=html}
+<style>
+  body { font-family: Helvetica, Arial, sans-serif; }
+  h1.title { color:#40e0d0; -webkit-text-stroke: 3px black; paint-order: stroke fill;
+             text-align:center; margin: 20px 0; }
+  .pink  { color:#d46a9f; }
+  .blue  { color:#5b8def; text-align:center; }
+  .green { color:#7ec400; }
+  .right { text-align:right; }
+  .section { margin-top: 30px; }
+
+ /* numbered image list with hover text */
+  ol.gallery { padding-left: 2.2em; }
+  ol.gallery li { margin-bottom: 2rem; font-weight: bold; font-size: 1.4rem; color: #d46a9f; }
+  .hover-img { position: relative; display: inline-block; max-width: 100%; vertical-align: top; }
+  .hover-img img { display: block; max-width: 100%; max-height: 520px; border-radius: 12px; }
+  .hover-img .pop {
+    position: absolute; left: 0; right: 0; bottom: 0; padding: .7rem .9rem;
+    background: rgba(0,0,0,.7); color: #fff; font-size: 1rem; font-weight: normal;
+    border-radius: 0 0 12px 12px; opacity: 0; transition: opacity .2s; pointer-events: none;
+  }
+  .hover-img:hover .pop, .hover-img:focus .pop { opacity: 1; }
+</style>
+```
+
+------------------------------------------------------------------------
+
+```{r setup}
+
+source("scripts/setup.R")
+```
+
+```{r gallery, results='asis'}
+
+# Add one row per image. `hover` is the text that pops up on mouse-over.
+gallery <- tibble::tribble(
+  ~img,                 ~hover,
+  "../assets/IMG_0134.PNG","approximately 100,000/8,760 hours in a year spent together",
+  "../assets/IMG_0136.PNG","number one beer shot partner and ridgewood dweller #tearsforriwou",
+  "../assets/IMG_0135.PNG","happiness stock increasing due to two stepping at ungodly hours",
+  "../assets/IMG_0138.PNG","the final balkan triplet",
+  "../assets/IMG_0137.PNG","most likely to queen out while holding pool cues and drinks"
+)
+
+cat('<ol class="gallery">\n')
+for (i in seq_len(nrow(gallery))) {
+  cat(sprintf(
+    '<li><div class="hover-img" tabindex="0" title="%s"><img src="%s" alt="%s"><div class="pop">%s</div></div></li>\n',
+    htmltools::htmlEscape(gallery$hover[i], attribute = TRUE),
+    gallery$img[i],
+    htmltools::htmlEscape(gallery$hover[i], attribute = TRUE),
+    htmltools::htmlEscape(gallery$hover[i])
+  ))
+}
+cat('</ol>\n')
+```

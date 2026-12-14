@@ -1,0 +1,22 @@
+project:
+  type: website
+  resources: assets/*
+
+website:
+  title: "OneYear"
+  navbar:
+    background: primary
+    search: true
+    left:
+      - notebooks/index.qmd
+      - notebooks/dancing.qmd
+      - notebooks/step.qmd
+      - notebooks/throuples.qmd
+      - notebooks/scents.qmd
+      - notebooks/guinness.qmd
+      - notebooks/recap.qmd
+
+format:
+  html:
+    theme: minty
+    page-layout: article

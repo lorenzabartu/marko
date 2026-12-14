@@ -1,0 +1,25 @@
+---
+title: "recap"
+editor: visual
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{=html}
+<style>
+  body { font-family: Helvetica, Arial, sans-serif; }
+  h1.title { color:#40e0d0; -webkit-text-stroke: 3px black; paint-order: stroke fill;
+             text-align:center; margin: 20px 0; }
+  .pink  { color:#d46a9f; }
+  .blue  { color:#5b8def; text-align:center; }
+  .green { color:#7ec400; }
+  .right { text-align:right; }
+  .section { margin-top: 30px; }
+</style>
+```
+
+------------------------------------------------------------------------
+
+{{< video ../assets/recap.mp4 >}}

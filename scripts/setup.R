@@ -1,0 +1,10 @@
+library(data.table)
+library(tidyverse)
+library(wordcloud2)
+library(ggforce)
+library(leaflet)
+library(plotly)
+library(DT)
+
+set.seed(1)
+pastel12 <- hcl(h = sample(0:360, 12), c = 35, l = 85) 
