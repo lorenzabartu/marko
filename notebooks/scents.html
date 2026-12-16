@@ -47,6 +47,9 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../site_libs/bootstrap/bootstrap-ad3552d38e9c833a9050864b4efcb0ba.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -122,6 +125,10 @@ ul.task-list li input[type="checkbox"] {
     <a class="nav-link" href="../notebooks/recap.html"> 
 <span class="menu-text">recap</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../notebooks/about.html"> 
+<span class="menu-text">about</span></a>
+  </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -172,13 +179,13 @@ ul.task-list li input[type="checkbox"] {
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="scents_files/figure-html/scents-1.png" class="img-fluid figure-img" width="672"></p>
+<p><a href="scents_files/figure-html/scents-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="scents_files/figure-html/scents-1.png" class="img-fluid figure-img" width="672"></a></p>
 </figure>
 </div>
 </div>
 </div>
 <div class="pink right">
-<p>I sourced notes mostly from fragrances we wear and a couple we like, such as: Amazingreen, Dia x Meg Webster, Escentric 05, Leather, Major Me, Mixed Emotions, Mojave Ghost, Molecule 01 + Black Tea, Phantome, Shiver, Static, Te Dire Oui V.H., Tobacco Mandarin, Woody Perfecto 107, Zero.</p>
+<p>i sourced notes mostly from fragrances we wear and a couple we like, such as: Amazingreen, Dia x Meg Webster, Escentric 05, Leather, Major Me, Mixed Emotions, Mojave Ghost, Molecule 01 + Black Tea, Phantome, Shiver, Static, Te Dire Oui V.H., Tobacco Mandarin, Woody Perfecto 107, Zero.</p>
 </div>
 
 
@@ -661,6 +668,38 @@ ul.task-list li input[type="checkbox"] {
   window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 
