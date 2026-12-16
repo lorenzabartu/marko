@@ -30,7 +30,8 @@ scents <- fread("../data/scents.csv")
 scents_long <- scents %>%
   select(Notes, Who) %>%
   separate_longer_delim(Notes, delim = ",") %>%
-  mutate(Notes = toupper(str_trim(Notes))) %>%
+  mutate(Notes = toupper(str_trim(Notes))) %>% 
+  mutate(Perfume = tolower(Perfume)) %>%
   filter(Notes != "")
 
 marko_notes   <- sort(unique(filter(scents_long, Who == "Marko")$Notes))
@@ -87,7 +88,7 @@ ggplot() +
 ```
 
 ```{r perfumes, results='asis'}
-perfumes <- paste(sort((tolower(unique(scents$Perfume))), collapse = ", "))
+perfumes <- paste(sort(unique(scents$Perfume)), collapse = ", ")
 cat('::: {.pink .right}\n',
     'i sourced notes mostly from fragrances we wear and a couple we like, such as: ',
     perfumes, '.\n:::\n', sep = "")
