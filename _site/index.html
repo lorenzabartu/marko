@@ -168,7 +168,7 @@ ul.task-list li input[type="checkbox"] {
   body { font-family: Helvetica, Arial, sans-serif; }
   h1.title { color:#40e0d0; -webkit-text-stroke: 3px black; paint-order: stroke fill;
              text-align:center; margin: 20px 0; }
-  .pink  { color:#d46a9f; }
+  .pink  { color:#d46a9f; text-align:center; }
   .blue  { color:#5b8def; text-align:center; }
   .green { color:#7ec400; }
   .right { text-align:right; }
@@ -185,14 +185,14 @@ ul.task-list li input[type="checkbox"] {
 <hr>
 <section id="happy-one-year" class="level2">
 <h2 class="anchored" data-anchor-id="happy-one-year">Happy One Year!</h2>
-<p>I have accumulated random stats from our time together . and made basic plots #love</p>
+<div id=".pink">
+<p>if you have ever wondered how to can i reduce our relationship to numbers and plots… <br> well i have been thinking that the entire time</p>
+</div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><a href="assets/marko.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="assets/marko.jpg" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Marko"></a></p>
 </figure>
 </div>
-<p>![me](assets/IMG_0175.jpeg){.lightbox group=“my-gallery”}</p>
-<p>![me](assets/me.jpeg){.lightbox group=“my-gallery”}</p>
 
 
 </section>
@@ -271,7 +271,7 @@ ul.task-list li input[type="checkbox"] {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/lorenzabartu\.github\.io\/marko\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

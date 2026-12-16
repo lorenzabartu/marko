@@ -32,8 +32,8 @@ execute:
 
 ## Happy One Year!
 
-::: {#.pink}
-if you have ever wondered how to can i reduce our relationship to numbers and plots... <br> well i have been thinking that the entire time
+::: {#.pink .pink}
+if you have ever wondered how to or can i reduce our relationship to numbers and plots... <br> well i have been thinking that the entire time
 :::
 
 ![](assets/marko.jpg){fig-alt="Marko" fig-align="center"}

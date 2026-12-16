@@ -45,7 +45,7 @@ dj_freq$freq <- sqrt(dj_freq$freq)
 ## Clubs
 
 ::: pink
-i'm sure i am undercounting, but in case you were wondering...<br> we've been to basement a lot... please reach out to me via my email lorenzabartu\@gmail.com if you have any other data points you would like entered...
+i'm sure i am undercounting, but in case you were wondering... we've been to basement a lot... <br> if you have any other data points you would like entered... <br> please reach out to me via my email lorenzabartu\@gmail.com
 :::
 
 ```{r club}
