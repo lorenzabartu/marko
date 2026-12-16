@@ -12,7 +12,7 @@ execute:
   body { font-family: Helvetica, Arial, sans-serif; }
   h1.title { color:#40e0d0; -webkit-text-stroke: 3px black; paint-order: stroke fill;
              text-align:center; margin: 20px 0; }
-  .pink  { color:#d46a9f; }
+  .pink  { color:#d46a9f; text-align:center; }
   .blue  { color:#5b8def; text-align:center; }
   .green { color:#7ec400; }
   .right { text-align:right; }
@@ -32,6 +32,8 @@ execute:
 
 ## Happy One Year!
 
-I have accumulated random stats from our time together . and made basic plots #love
+::: {#.pink}
+if you have ever wondered how to can i reduce our relationship to numbers and plots... <br> well i have been thinking that the entire time
+:::
 
 ![](assets/marko.jpg){fig-alt="Marko" fig-align="center"}

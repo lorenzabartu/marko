@@ -45,12 +45,12 @@ dj_freq$freq <- sqrt(dj_freq$freq)
 ## Clubs
 
 ::: pink
-i'm sure i am undercounting, but in case you were wondering...<br> we've been to basement a lot.
+i'm sure i am undercounting, but in case you were wondering...<br> we've been to basement a lot... please reach out to me via my email lorenzabartu\@gmail.com if you have any other data points you would like entered...
 :::
 
 ```{r club}
  wordcloud2(club_freq, 
-           size = 0.5,
+           size = 0.8,
            gridSize = 6,
            rotateRatio = 0.3,
            fontFamily = "Helvetica",
@@ -67,10 +67,28 @@ datatable(dance, filter = "top", rownames = FALSE, options = list(pageLength = 1
 
 ## DJs
 
+```{=html}
+<div id="dj-tip" style="position:absolute; display:none; background:#d46a9f; color:#fff;
+     padding:4px 10px; border-radius:8px; pointer-events:none; z-index:1000;"></div>
+```
+
 ```{r dj-wc}
+real <- table(dance_long$DJ)
+lookup <- jsonlite::toJSON(as.list(real), auto_unbox = TRUE)
+
 wordcloud2(dj_freq, size = 0.3, gridSize = 6, rotateRatio = 0.3,
            color = "random-light", fontFamily = "Helvetica",
-           backgroundColor = "grey")
+           backgroundColor = "grey",
+          hoverFunction = htmlwidgets::JS(sprintf(
+    "function(item, dim, evt) {
+       var tip = document.getElementById('dj-tip');
+       if (!item) { tip.style.display = 'none'; return; }
+       var counts = %s;
+       tip.textContent = item[0] + ': ' + counts[item[0]] + ' times';
+       tip.style.left = (evt.pageX + 12) + 'px';
+       tip.style.top  = (evt.pageY + 12) + 'px';
+       tip.style.display = 'block';
+     }", lookup)))
 ```
 
 ::: blue
@@ -78,7 +96,7 @@ wordcloud2(dj_freq, size = 0.3, gridSize = 6, rotateRatio = 0.3,
 :::
 
 ::: green
-i was trying to remember who we've actually heard from all our sets ...<br> and i had to include myself because we were there together .<br> you have become a super fan of MUGQUEENS and Juliana Huxtable while knowing me.
+i was trying to remember who we've actually heard from all our sets ...<br> and i had to include myself because we were there together .<br> you have become a super fan of MUGQUEENS and Juliana Huxtable while knowing me (Caleb James as well) \<3
 :::
 
 ```{r dj-table}

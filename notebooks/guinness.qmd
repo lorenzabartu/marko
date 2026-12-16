@@ -26,8 +26,11 @@ execute:
 source("../scripts/setup.R")
 
 visited_places <- fread("../data/guinnessLocations.csv")
-
 ```
+
+::: pink
+you are lucky i just counted where in nyc we've had guinness together and not how many...
+:::
 
 ```{r guinness}
 leaflet(visited_places, height = 600) %>%

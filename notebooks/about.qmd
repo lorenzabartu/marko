@@ -1,0 +1,59 @@
+---
+title: "about"
+about: 
+  id: hero-heading
+  template: jolla
+  image: ../assets/me.png
+  image-shape: rectangle
+  links: 
+    - icon: Spotify
+      text: i graciously thank the divine
+      href: "https://open.spotify.com/track/7uQHGxPrrHwVExuQxxp5iX?si=816d8251216643a9"
+    - icon: Spotify
+      text: ballerina
+      href: "https://open.spotify.com/track/0bjU18qoUNAJbZm9zz2OeX?si=2fdffd81ceaa4613"
+    - icon: Spotify
+      text: you said im kinda cold-hearted
+      href: "https://open.spotify.com/track/2Ike8PM0QWeAMeBxM8b7pY?si=847557dfc6674522"
+
+editor: visual
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{=html}
+<style>
+  body { font-family: Helvetica, Arial, sans-serif; }
+  h1.title { color:#40e0d0; -webkit-text-stroke: 3px black; paint-order: stroke fill;
+             text-align:center; margin: 20px 0; }
+  h2 {color:#ed5c9b; -webkit-text-stroke: 3px #ed5c9b, paint-order: stroke fill;
+             text-align:center; margin: 20px 0; }
+  #hero-heading {color:#ed5c9b;} 
+  .pink  { color:#d46a9f; }
+  .blue  { color:#5b8def; text-align:center; }
+  .green { color:#7ec400; }
+  .teal  {color:#40e0d0; text-align: center}
+  .right { text-align:right; }
+  .section { margin-top: 30px; }
+</style>
+```
+
+::: {#hero-heading}
+your boyfriend
+:::
+
+::: teal
+enjoys...
+
+-   iced americanos
+
+-   ballet, pilates, hot yoga
+
+-   laying in bed while you make them breakfast everyday
+
+-   meowing
+
+-   taking it too far
+:::

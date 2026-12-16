@@ -12,6 +12,8 @@ execute:
   body { font-family: Helvetica, Arial, sans-serif; }
   h1.title { color:#40e0d0; -webkit-text-stroke: 3px black; paint-order: stroke fill;
              text-align:center; margin: 20px 0; }
+  h2 { color:#40e0d0; -webkit-text-stroke: 3px #d46a9f; paint-order: stroke fill;
+             text-align:center; margin: 20px 0; }
   .pink  { color:#d46a9f; }
   .blue  { color:#5b8def; text-align:center; }
   .green { color:#7ec400; }
@@ -21,5 +23,7 @@ execute:
 ```
 
 ------------------------------------------------------------------------
+
+## of course, i had to put this somewhere
 
 {{< video ../assets/recap.mp4 >}}

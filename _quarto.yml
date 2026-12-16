@@ -15,8 +15,10 @@ website:
       - notebooks/scents.qmd
       - notebooks/guinness.qmd
       - notebooks/recap.qmd
+      - notebooks/about.qmd
 
 format:
   html:
     theme: minty
     page-layout: article
+    lightbox: auto
