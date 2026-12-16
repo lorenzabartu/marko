@@ -25,13 +25,13 @@ execute:
 ```{r setup}
 source("../scripts/setup.R")
 
-scents <- fread("../data/scents.csv")
+scents <- fread("../data/scents.csv") %>%
+  mutate(Perfume = tolower(Perfume)) 
 
 scents_long <- scents %>%
   select(Notes, Who) %>%
   separate_longer_delim(Notes, delim = ",") %>%
   mutate(Notes = toupper(str_trim(Notes))) %>% 
-  mutate(Perfume = tolower(Perfume)) %>%
   filter(Notes != "")
 
 marko_notes   <- sort(unique(filter(scents_long, Who == "Marko")$Notes))
