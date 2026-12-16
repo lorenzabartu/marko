@@ -189,13 +189,11 @@ ul.task-list li input[type="checkbox"] {
 
 <div class="teal">
 <p>enjoys…</p>
-<ul>
-<li><p>iced americanos</p></li>
-<li><p>ballet, pilates, hot yoga</p></li>
-<li><p>laying in bed while you make them breakfast everyday</p></li>
-<li><p>meowing</p></li>
-<li><p>taking it too far</p></li>
-</ul>
+<p>iced americanos</p>
+<p>ballet, pilates, hot yoga</p>
+<p>laying in bed while you make them breakfast everyday</p>
+<p>meowing</p>
+<p>taking it too far</p>
 </div>
 
 
@@ -268,7 +266,7 @@ ul.task-list li input[type="checkbox"] {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/lorenzabartu\.github\.io\/marko\/");
+        var filterRegex = new RegExp('/' + window.location.host + '/');
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

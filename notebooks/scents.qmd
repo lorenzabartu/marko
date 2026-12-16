@@ -87,7 +87,7 @@ ggplot() +
 ```
 
 ```{r perfumes, results='asis'}
-perfumes <- paste(tolower(sort(unique(scents$Perfume)), collapse = ", "))
+perfumes <- paste(sort((tolower(unique(scents$Perfume))), collapse = ", "))
 cat('::: {.pink .right}\n',
     'i sourced notes mostly from fragrances we wear and a couple we like, such as: ',
     perfumes, '.\n:::\n', sep = "")
